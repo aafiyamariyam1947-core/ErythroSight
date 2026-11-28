@@ -62,7 +62,8 @@ if uploaded is not None:
     h = m.layer4.register_forward_hook(lambda mod, i, o: act.append(o.detach()))
     out = m(x)
     h.remove()
-    probs = torch.softmax(out, 1)
+    probs = torch.softmax(out, 1)[0]
+
 
 
     pred = probs.argmax().item()
