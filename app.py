@@ -35,7 +35,7 @@ def load_model():
             f.write(resp.read())
     with open(MODEL_PATH, "rb") as f:
         header = f.read(32)
-    st.caption(f"Model file size: {os.path.getsize(MODEL_PATH):,} bytes | Header: {header[:16]}")
+        
     m = models.resnet18()
     m.fc = torch.nn.Linear(m.fc.in_features, 2)
     try:
@@ -62,13 +62,11 @@ if uploaded is not None:
     h = m.layer4.register_forward_hook(lambda mod, i, o: act.append(o.detach()))
     out = m(x)
     h.remove()
-
-    probs = torch.softmax(out, 1)
+    
     pred = probs.argmax().item()
     conf = probs[pred].item() * 100
 
     cam = act.mean(0).numpy()
-    cam = np.maximum(cam, 0)
     cam = cam / (cam.max() + 1e-8)
     cam_img = np.array(Image.fromarray(np.uint8(cam * 255)).resize((128, 128)))
 
