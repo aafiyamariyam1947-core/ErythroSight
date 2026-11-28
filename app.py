@@ -69,7 +69,8 @@ if uploaded is not None:
     pred = probs.argmax().item()
     conf = probs[pred].item() * 100
 
-    cam = act.squeeze(0).mean(0).numpy()
+    cam = act[0].squeeze(0).mean(0).numpy()
+
 
     cam = cam / (cam.max() + 1e-8)
     cam_img = np.array(Image.fromarray(np.uint8(cam * 255)).resize((128, 128)))
