@@ -62,11 +62,14 @@ if uploaded is not None:
     h = m.layer4.register_forward_hook(lambda mod, i, o: act.append(o.detach()))
     out = m(x)
     h.remove()
-    
+    probs = torch.softmax(out, 1)
+
+
     pred = probs.argmax().item()
     conf = probs[pred].item() * 100
 
-    cam = act.mean(0).numpy()
+    cam = act.squeeze(0).mean(0).numpy()
+
     cam = cam / (cam.max() + 1e-8)
     cam_img = np.array(Image.fromarray(np.uint8(cam * 255)).resize((128, 128)))
 
