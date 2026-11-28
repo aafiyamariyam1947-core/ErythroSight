@@ -21,7 +21,10 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-MODEL_URL = "https://github.com"
+BASE = "https://github.com"
+REPO = "/ErythroSight/releases/download/V1.0/malaria_ai.pth"
+MODEL_URL = BASE + REPO
+
 MODEL_PATH = "malaria_model_v2.pth"
 
 @st.cache_resource
