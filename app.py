@@ -26,10 +26,12 @@ MODEL_URL = "https://github.com"
 @st.cache_resource
 def load_model():
     if not os.path.exists("malaria_ai.pth"):
-        urllib.request.urlretrieve(MODEL_URL, "malaria_ai.pth")
+        req = urllib.request.Request(MODEL_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req) as resp, open("malaria_ai.pth", "wb") as f:
+            f.write(resp.read())
     m = models.resnet18()
     m.fc = torch.nn.Linear(m.fc.in_features, 2)
-    m.load_state_dict(torch.load("malaria_ai.pth", map_location="cpu"))
+    m.load_state_dict(torch.load("malaria_ai.pth", map_location="cpu", weights_only=False))
     m.eval()
     return m
 
