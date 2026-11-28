@@ -22,7 +22,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-BASE = "https://github.com"
+BASE = "https://github.com/aafiyamariyam1947-core"
 REPO = "/ErythroSight/releases/download/V1.0/malaria_ai.pth"
 MODEL_URL = BASE + REPO
 MODEL_PATH = "malaria_model_v2.pth"
